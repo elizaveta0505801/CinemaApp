@@ -1,0 +1,247 @@
+﻿<Window x:Class="CinemaApp.Views.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CinemaApp.Views"
+        Title="SinemaX - Панель администратора" 
+        Height="700" 
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0A0A"
+        Foreground="White">
+
+    <Window.Resources>
+        <local:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+        <!--Кастомный стиль кнопок-->
+        <Style x:Key="AdminButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6"
+                                BorderThickness="1"
+                                BorderBrush="#333333">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#8A0B08"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!--Основная структура-->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="36*"/>
+            <ColumnDefinition Width="0*"/>
+            <ColumnDefinition Width="71*"/>
+            <ColumnDefinition Width="893*"/>
+            <ColumnDefinition Width="0*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Верхняя панель -->
+            <RowDefinition Height="*"/>
+            <!-- Основной контент -->
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border 
+                Background="#B90E0A" 
+                Height="80" 
+                VerticalAlignment="Center"
+                CornerRadius="0,0,20,20" Grid.ColumnSpan="4">
+            <Grid>
+                <TextBlock Text="SinemaX" 
+                          FontSize="24" 
+                          FontWeight="Black"
+                          Foreground="White"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          FontFamily="Segoe UI"/>
+                <TextBlock Text="ПАНЕЛЬ АДМИНИСТРАТОРА" 
+                          FontSize="14"
+                          FontWeight="Bold"
+                          Foreground="#FFCCCC"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Margin="0,40,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Основной контент -->
+        <Border Grid.Row="1" Margin="20,90,0,20" Grid.ColumnSpan="4">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Панель управления -->
+                <Border Grid.Row="0" 
+                       Background="#1A1A1A" 
+                       BorderBrush="#333333" 
+                       BorderThickness="1"
+                       CornerRadius="10"
+                       Padding="20"
+                       Margin="0,0,0,15">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text=" УПРАВЛЕНИЕ ФИЛЬМАМИ" 
+                                  FontSize="16" 
+                                  FontWeight="Bold"
+                                  Foreground="#B90E0A"
+                                  VerticalAlignment="Center"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="25,0,0,0">
+                            <Button Content=" ДОБАВИТЬ ФИЛЬМ" 
+                                   Click="BtnAddFilm_Click" 
+                                   Style="{StaticResource AdminButtonStyle}"
+                                   Background="#107C10"
+                                   Foreground="White"
+                                   Width="140"/>
+
+                            <Button Content=" РЕДАКТИРОВАТЬ" 
+                                   Click="BtnEditFilm_Click" 
+                                   Style="{StaticResource AdminButtonStyle}"
+                                   Background="#0078D7"
+                                   Foreground="White"
+                                   Width="140"/>
+
+                            <Button Content=" УДАЛИТЬ" 
+                                   Click="BtnDeleteFilm_Click" 
+                                   Style="{StaticResource AdminButtonStyle}"
+                                   Background="#D13438"
+                                   Foreground="White"
+                                   Width="120"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Таблица фильмов -->
+                <Border Grid.Row="1"
+                       Background="#1A1A1A"
+                       BorderBrush="#333333"
+                       BorderThickness="1"
+                       CornerRadius="10"
+                       Padding="15">
+                    <DataGrid x:Name="dgFilms" 
+                             AutoGenerateColumns="False" 
+                             IsReadOnly="True" 
+                             HeadersVisibility="Column"
+                             Background="#1A1A1A"
+                             BorderBrush="#333333"
+                             Foreground="White"
+                             RowBackground="#2A2A2A"
+                             AlternatingRowBackground="#252525"
+                             SelectionMode="Single"
+                             VerticalGridLinesBrush="#333333"
+                             HorizontalGridLinesBrush="#333333">
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#333333"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="BorderBrush" Value="#444444"/>
+                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                <Setter Property="Padding" Value="10,8"/>
+                                <Setter Property="FontSize" Value="12"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="BorderBrush" Value="#333333"/>
+                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                <Setter Property="Padding" Value="10,8"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#B90E0A"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="BorderBrush" Value="#8A0B08"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.CellStyle>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" 
+                                               Binding="{Binding Id}" 
+                                               Width="50"
+                                               Foreground="#CCCCCC"/>
+
+                            <DataGridTemplateColumn Header=" ОБЛОЖКА" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Width="60" 
+                                               Height="80" 
+                                               Background="#2A2A2A" 
+                                               CornerRadius="5"
+                                               BorderBrush="#333333"
+                                               BorderThickness="1">
+                                            <Grid>
+                                                <Image Source="{Binding Image}" 
+                                                       Stretch="UniformToFill"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+
+                                                <!-- Заглушка для отсутствующего изображения -->
+                                                <Border Background="#2A2A2A"
+                                                        CornerRadius="4"
+                                                        Visibility="{Binding Image, Converter={StaticResource NullToVisibilityConverter}}">
+                                                    <TextBlock Text="" 
+                                                              FontSize="16"
+                                                              Foreground="#666666"
+                                                              HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header=" НАЗВАНИЕ" 
+                                               Binding="{Binding Title}" 
+                                               Width="180"
+                                               Foreground="White"/>
+
+                            <DataGridTextColumn Header=" ЖАНР" 
+                                               Binding="{Binding Genre}" 
+                                               Width="120"
+                                               Foreground="#B90E0A"
+                                               FontWeight="SemiBold"/>
+
+                            <DataGridTextColumn Header=" ОПИСАНИЕ" 
+                                               Binding="{Binding Description}" 
+                                               Width="250"
+                                               Foreground="#CCCCCC"/>
+
+                            <DataGridTextColumn Header=" ДЛИТЕЛЬНОСТЬ" 
+                                               Binding="{Binding Duration, StringFormat='{}{0} мин'}" 
+                                               Width="100"
+                                               Foreground="White"/>
+
+                            <DataGridTextColumn Header=" ЦЕНА" 
+                                               Binding="{Binding Price, StringFormat='{}{0} руб'}" 
+                                               Width="100"
+                                               Foreground="#B90E0A"
+                                               FontWeight="Bold"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

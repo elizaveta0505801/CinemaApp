@@ -1,0 +1,155 @@
+﻿<Window x:Class="CinemaApp.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SinemaX - Авторизация" 
+        Height="500" 
+        Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#0A0A0A"
+        Foreground="White">
+
+    <Window.Resources>
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#B90E0A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8"
+                                BorderThickness="1"
+                                BorderBrush="#333333">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#8A0B08"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RadioButtonStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#1A1A1A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#333333"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        
+        <Style x:Key="ModernPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Background" Value="#1A1A1A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#333333"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="#B90E0A" 
+                CornerRadius="10"
+                Padding="20,15"
+                Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="SinemaX" 
+                          FontSize="28" 
+                          FontWeight="Black"
+                          Foreground="White"
+                          HorizontalAlignment="Center"
+                          FontFamily="Segoe UI"/>
+                <TextBlock Text="Премиальный кинотеатр" 
+                          FontSize="14"
+                          Foreground="#FFCCCC"
+                          HorizontalAlignment="Center"
+                          FontStyle="Italic"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Выбор роли -->
+        <TextBlock Grid.Row="2" 
+                   Text="ВЫБЕРИТЕ ТИП ВХОДА:" 
+                   FontSize="13" 
+                   FontWeight="Bold"
+                   Foreground="#B90E0A"
+                   Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="3" Orientation="Vertical">
+            <RadioButton x:Name="rbClient" 
+                        Content=" Войти как клиент" 
+                        IsChecked="True" 
+                        GroupName="Role" 
+                        Style="{StaticResource RadioButtonStyle}"/>
+
+            <RadioButton x:Name="rbAdmin" 
+                        Content=" Войти как администратор" 
+                        GroupName="Role" 
+                        Style="{StaticResource RadioButtonStyle}"/>
+        </StackPanel>
+
+        <!-- Поле для пароля -->
+        <StackPanel Grid.Row="5" 
+                    Orientation="Vertical" 
+                    Visibility="Collapsed" 
+                    x:Name="pnlPassword">
+            <TextBlock Text="ПАРОЛЬ АДМИНИСТРАТОРА:" 
+                      FontSize="12" 
+                      FontWeight="Bold"
+                      Foreground="#B90E0A"
+                      Margin="0,0,0,8"/>
+
+           
+            <PasswordBox x:Name="txtPassword" 
+                        Password="admin123"
+                        Style="{StaticResource ModernPasswordBox}"
+                        KeyDown="TxtPassword_KeyDown"/>
+
+            <TextBlock Text="Тестовый пароль: admin123" 
+                      FontSize="11" 
+                      Foreground="#666666"
+                      FontStyle="Italic"
+                      Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <!-- Кнопка входа -->
+        <Button Grid.Row="7" 
+                Content="ВОЙТИ В СИСТЕМУ" 
+                Click="BtnLogin_Click" 
+                Style="{StaticResource ModernButton}"
+                Width="200"
+                FontSize="15"/>
+    </Grid>
+</Window>

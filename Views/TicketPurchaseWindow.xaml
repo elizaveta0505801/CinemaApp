@@ -1,0 +1,275 @@
+﻿<Window x:Class="CinemaApp.Views.TicketPurchaseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:CinemaApp.Controls"
+        Title="SinemaX - Покупка билета" 
+        Height="752" 
+        Width="850"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#0A0A0A"
+        Foreground="White">
+
+    <Window.Resources>
+        <Style x:Key="PurchaseButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6"
+                                BorderThickness="1"
+                                BorderBrush="#333333">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#8A0B08"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#333333"/>
+                                <Setter Property="Foreground" Value="#666666"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Background" Value="#1A1A1A"/>
+            <Setter Property="Foreground" Value="#1A1A1A"/>
+            <Setter Property="BorderBrush" Value="#333333"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style x:Key="InfoLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#B90E0A"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style x:Key="DetailLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+        </Style>
+
+        <Style x:Key="DetailValueStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="25"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2"
+               Background="#B90E0A" 
+               CornerRadius="10"
+               Padding="20,15">
+            <TextBlock Text=" ПОКУПКА БИЛЕТА" 
+                      FontSize="18" 
+                      FontWeight="Bold"
+                      Foreground="White"
+                      HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Информация о фильме -->
+        <Border Grid.Row="2" Grid.ColumnSpan="2"
+               Background="#1A1A1A" 
+               BorderBrush="#333333" 
+               BorderThickness="1"
+               Padding="20"
+               CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="txtFilmTitle" 
+                              Text="Фильм: "
+                              FontSize="16" 
+                              FontWeight="Bold"
+                              Foreground="White"
+                              Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtFilmGenre"
+                              Text="Жанр: "
+                              FontSize="13"
+                              Foreground="#B90E0A"
+                              FontWeight="SemiBold"
+                              Margin="0,0,0,3"/>
+                    <TextBlock x:Name="txtFilmDuration"
+                              Text="Длительность: "
+                              FontSize="13"
+                              Foreground="#CCCCCC"/>
+                </StackPanel>
+
+                <Border Grid.Column="1"
+                       Background="#2A2A2A"
+                       CornerRadius="6"
+                       Padding="15,10"
+                       BorderBrush="#333333"
+                       BorderThickness="1">
+                    <TextBlock x:Name="txtFilmPrice"
+                              Text="Цена: "
+                              FontSize="16"
+                              FontWeight="Bold"
+                              Foreground="#B90E0A"
+                              HorizontalAlignment="Center"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Выбор даты и времени -->
+        <TextBlock Grid.Row="4" Grid.ColumnSpan="2"
+                  Text="🎯 ВЫБЕРИТЕ ДАТУ И ВРЕМЯ СЕАНСА:" 
+                  Style="{StaticResource InfoLabelStyle}"/>
+
+        <ComboBox Grid.Row="4" Grid.ColumnSpan="2"
+                 x:Name="cmbShowTimes" 
+                 Style="{StaticResource ModernComboBox}"
+                 SelectionChanged="CmbShowTimes_SelectionChanged" Margin="0,25,0,0" Grid.RowSpan="2"/>
+
+        <!-- Схема зала -->
+        <Border Grid.Row="6" Grid.Column="0"
+               BorderBrush="#333333"
+               BorderThickness="1"
+               Background="#1A1A1A"
+               Padding="15"
+               CornerRadius="8" Height="483" Grid.RowSpan="2" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="💺 ВЫБЕРИТЕ МЕСТО В ЗАЛЕ:" 
+                          Style="{StaticResource InfoLabelStyle}"/>
+
+                <controls:HallLayoutControl x:Name="hallLayoutControl"
+                                           SeatSelected="HallLayoutControl_SeatSelected"
+                                           Height="320"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель выбора -->
+        <Border Grid.Row="6" Grid.Column="1"
+               Background="#1A1A1A"
+               BorderBrush="#333333"
+               BorderThickness="1"
+               Margin="15,0,0,0"
+               Padding="20"
+               CornerRadius="8" Grid.RowSpan="2">
+            <StackPanel>
+                <TextBlock Text="📋 ВАШ ВЫБОР:" 
+                          FontSize="14" 
+                          FontWeight="Bold"
+                          Foreground="#B90E0A"
+                          Margin="0,0,0,20"/>
+
+                <!-- Детали выбора -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <TextBlock Text="🎬 ФИЛЬМ:" 
+                              Style="{StaticResource DetailLabelStyle}"/>
+                    <TextBlock x:Name="txtSelectedFilm" 
+                              Text="Не выбран"
+                              Style="{StaticResource DetailValueStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <TextBlock Text="🕐 ВРЕМЯ:" 
+                              Style="{StaticResource DetailLabelStyle}"/>
+                    <TextBlock x:Name="txtSelectedTime" 
+                              Text="Не выбрано"
+                              Style="{StaticResource DetailValueStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <TextBlock Text="💺 МЕСТО:" 
+                              Style="{StaticResource DetailLabelStyle}"/>
+                    <TextBlock x:Name="txtSelectedSeat" 
+                              Text="Не выбрано"
+                              Style="{StaticResource DetailValueStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                    <TextBlock Text="💰 СТОИМОСТЬ:" 
+                              Style="{StaticResource DetailLabelStyle}"/>
+                    <TextBlock x:Name="txtSelectedPrice" 
+                              Text="0 руб"
+                              FontWeight="Bold"
+                              Foreground="#B90E0A"
+                              FontSize="14"/>
+                </StackPanel>
+
+                <!-- Разделитель -->
+                <Rectangle Height="1" Fill="#333333" Margin="0,15,0,20"/>
+
+                <!-- Инструкция -->
+                <TextBlock Text=" ИНСТРУКЦИЯ:" 
+                          FontSize="12" 
+                          FontWeight="Bold"
+                          Foreground="#B90E0A"
+                          Margin="0,0,0,10"/>
+
+                <StackPanel Margin="0,0,0,20">
+                    <TextBlock Text="•  Нажмите на зеленое место для выбора"
+                              FontSize="11"
+                              Foreground="#CCCCCC"
+                              Margin="0,0,0,3"/>
+                    <TextBlock Text="•  Красные места уже заняты"
+                              FontSize="11"
+                              Foreground="#CCCCCC"
+                              Margin="0,0,0,3"/>
+                    <TextBlock Text="•  Вы можете выбрать только одно место"
+                              FontSize="11"
+                              Foreground="#CCCCCC"/>
+                </StackPanel>
+
+                <!-- Кнопки действий -->
+                <StackPanel Orientation="Vertical" 
+                           HorizontalAlignment="Stretch"
+                           Margin="0,10,0,0">
+                    <Button Content=" КУПИТЬ БИЛЕТ" 
+                           Click="BtnBuy_Click" 
+                           Style="{StaticResource PurchaseButtonStyle}"
+                           Background="#107C10"
+                           Foreground="White"
+                           x:Name="btnBuy"
+                           IsEnabled="False"/>
+                    
+                    <Button Content=" ОТМЕНА" 
+                           Click="BtnCancel_Click" 
+                           Style="{StaticResource PurchaseButtonStyle}"
+                           Background="#333333"
+                           Foreground="White"
+                           Margin="0,10,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
